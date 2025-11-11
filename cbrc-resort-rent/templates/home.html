@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  /* Background */
+  .homepage-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e0f7fa 0%, #c8e6c9 50%, #a5d6a7 100%);
+    z-index: -1;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  /* White card container */
+  .hero-card {
+    background: #fff;
+	border: 2px solid #1e3c72; /* Deep blue border */
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    animation: fadeUp 0.8s ease-in-out;
+  }
+
+  .hero-card h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #1e3c72;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-card p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 2rem;
+  }
+
+  /* Buttons */
+  .hero-btn {
+    border: 2px solid #1e3c72;
+    color: #1e3c72;
+    margin: 0 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 50px;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .hero-btn:hover {
+    background: #1e3c72;
+    color: #fff;
+    transform: translateY(-3px);
+  }
+
+  .hero-btn.alt {
+    border-color: #73BE4A;
+    color: #73BE4A;
+  }
+
+  .hero-btn.alt:hover {
+    background: #73BE4A;
+    color: #fff;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="homepage-background"></div>
+
+<section class="hero-section">
+  <div class="hero-card">
+    <h1><i class="fa-solid fa-building-user me-2"></i>CBRC</h1>
+    <p>Community Based Resource Centre</p>
+    <div>
+      <a class="btn hero-btn" href="{{ url_for('login') }}"><i class="fa-solid fa-user-shield me-2"></i>Login</a>
+	  
+	  <!-- Copyright 
+     <a class="btn hero-btn alt" href="{{ url_for('login') }}"><i class="fa-solid fa-eye me-2"></i>Viewer Login</a> --> 
+	 
+    </div>
+  </div>
+</section>
+{% endblock %}

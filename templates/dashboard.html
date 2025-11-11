@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+
+<h1>Dashboard</h1>
+<p>Welcome, {{ current_user.username }}!</p>
+
+<div class="col-md-12">
+  <div class="card text-white mb-4 position-relative overflow-hidden border-0 shadow-lg smart-card-dark">
+
+    <!-- Animated Gradient Background -->
+    <div class="gradient-bg-dark position-absolute top-0 start-0 w-100 h-100"></div>
+
+    <!-- Geometric SVG Pattern -->
+    <svg class="position-absolute top-0 start-0 w-100 h-100 opacity-10" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <defs>
+        <pattern id="geo-pattern-dark" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M0,40 L40,0 L80,40 L40,80 Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#geo-pattern-dark)" />
+    </svg>
+
+    <!-- Slight Glass Overlay -->
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="backdrop-filter: blur(4px);"></div>
+
+    <div class="card-header position-relative bg-transparent border-0 text-end fw-bold fs-5 pe-4 text-uppercase">
+  Total Revenue
+  <div class="revenue-underline mt-1 ms-auto"></div>
+</div>
+
+    <div class="card-body position-relative text-end pe-4 py-4">
+      {% set total_revenue = total_rent_all_time - total_expense_all_time %}
+      {% if total_revenue >= 0 %}
+        <h2 class="fw-bold text-success-glow mb-2">+{{ "%.2f"|format(total_revenue) }}</h2>
+        <p class="small mb-0 text-white-50">Net Profit</p>
+      {% else %}
+        <h2 class="fw-bold text-danger-glow mb-2">{{ "%.2f"|format(total_revenue) }}</h2>
+        <p class="small mb-0 text-white-50">Net Loss</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+.smart-card-dark {
+  border-radius: 1rem;
+  overflow: hidden;
+  position: relative;
+  background-color: #111827; /* Dark base */
+}
+
+.gradient-bg-dark {
+  background: linear-gradient(135deg, #0d6efd, #198754, #20c997, #0dcaf0);
+  background-size: 300% 300%;
+  animation: gradientShift 10s ease infinite;
+  opacity: 0.4;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glowing text effects */
+.text-success-glow {
+  color: #00ffb7;
+  text-shadow: 0 0 10px rgba(0,255,183,0.5), 0 0 20px rgba(0,255,183,0.2);
+}
+
+.text-danger-glow {
+  color: #ff6b6b;
+  text-shadow: 0 0 10px rgba(255,107,107,0.5), 0 0 20px rgba(255,107,107,0.2);
+}
+
+/* Hover effect */
+.smart-card-dark:hover {
+  transform: translateY(-3px);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 25px rgba(0,255,183,0.2);
+}
+
+.revenue-underline {
+  width: auto;
+  height: 2px;
+  background: linear-gradient(90deg, #00ffb7, #0dcaf0);
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,255,183,0.5);
+}
+</style>
+
+
+
+
+
+
+
+<div class="row">
+
+
+	
+	
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Today's Rent</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ "%.2f"|format(total_rent_today) }}</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-secondary mb-3">
+            <div class="card-header">This Week's Rent</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ "%.2f"|format(total_rent_week) }}</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">This Month's Rent</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ "%.2f"|format(total_rent_month) }}</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">All-Time Rent</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ "%.2f"|format(total_rent_all_time) }}</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-header">Today's Expense</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ "%.2f"|format(total_expense_today) }}</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-header">This Week's Expense</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ "%.2f"|format(total_expense_week) }}</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-dark bg-light mb-3">
+            <div class="card-header">This Month's Expense</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ "%.2f"|format(total_expense_month) }}</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-dark mb-3">
+            <div class="card-header">All-Time Expense</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ "%.2f"|format(total_expense_all_time) }}</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Rent Transactions</h5>
+                <p class="card-text">Manage rent transactions.</p>
+                <a href="{{ url_for('list_rents') }}" class="btn btn-primary">Go to Rents</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Expenses</h5>
+                <p class="card-text">Manage daily expenses.</p>
+                <a href="{{ url_for('list_expenses') }}" class="btn btn-primary">Go to Expenses</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Reports</h5>
+                <p class="card-text">Generate and export reports.</p>
+                <a href="{{ url_for('reports') }}" class="btn btn-success">Go to Reports</a>
+            </div>
+        </div>
+    </div>
+    {% if current_user.role == 'admin' %}
+    <div class="col-md-4 mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">User Management</h5>
+                <p class="card-text">Create and manage users.</p>
+                <a href="{{ url_for('list_users') }}" class="btn btn-info">Go to Users</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

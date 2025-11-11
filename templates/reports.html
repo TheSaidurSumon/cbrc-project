@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block page_title %}Reports{% endblock %}
+
+{% block page_actions %}
+<button type="button" class="btn btn-secondary" onclick="history.back()"><i class="fas fa-arrow-left me-2"></i>Back</button>
+{% endblock %}
+
+{% block content %}
+<form method="GET" action="{{ url_for('reports') }}">
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label for="start_date" class="form-label">Start Date</label>
+            <input type="date" class="form-control" id="start_date" name="start_date" value="{{ start_date if start_date }}" required>
+        </div>
+        <div class="col-md-4">
+            <label for="end_date" class="form-label">End Date</label>
+            <input type="date" class="form-control" id="end_date" name="end_date" value="{{ end_date if end_date }}" required>
+        </div>
+        <div class="col-md-4">
+            <label for="report_type" class="form-label">Report Type</label>
+            <select class="form-select" id="report_type" name="report_type">
+                <option value="rent" {% if report_type == 'rent' %}selected{% endif %}>Rent</option>
+                <option value="expense" {% if report_type == 'expense' %}selected{% endif %}>Expense</option>
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+{% if pagination %}
+<div class="d-flex justify-content-end my-3">
+
+    
+    <form method="POST" action="{{ url_for('export_reports') }}" class="d-inline-block me-2">
+        <input type="hidden" name="start_date" value="{{ start_date }}">
+        <input type="hidden" name="end_date" value="{{ end_date }}">
+        <input type="hidden" name="report_type" value="{{ report_type }}">
+        <input type="hidden" name="export_format" value="csv">
+        <button type="submit" class="btn btn-success">Export to CSV</button>
+        
+    </form>
+    <form method="POST" action="{{ url_for('export_reports') }}" class="d-inline-block me-2">
+        <input type="hidden" name="start_date" value="{{ start_date }}">
+        <input type="hidden" name="end_date" value="{{ end_date }}">
+        <input type="hidden" name="report_type" value="{{ report_type }}">
+        <input type="hidden" name="export_format" value="excel">
+        <button type="submit" class="btn btn-success">Export to Excel</button>
+    </form>
+    <button type="button" class="btn btn-info" onclick="printReport()">Print Report</button>
+</div>
+
+<div id="printableArea">
+    <table class="table">
+        <thead>
+            {% if report_type == 'rent' %}
+            <tr>
+                <th>Invoice No</th>
+                <th>Date</th>
+                <th>Rent For</th>
+                <th>Renter Name</th>
+                <th>Amount</th>
+            </tr>
+            {% else %}
+            <tr>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Amount</th>
+            </tr>
+            {% endif %}
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="{% if report_type == 'rent' %}4{% else %}3{% endif %}" class="text-end"><strong>Total:</strong></td>
+                <td><strong>{{ "%.2f"|format(total_amount) }}</strong></td>
+            </tr>
+            {% for item in pagination.items %}
+            <tr>
+                {% if report_type == 'rent' %}
+                <td>{{ item.invoice_no }}</td>
+                <td>{{ item.date }}</td>
+                <td>{{ item.rent_for }}</td>
+                <td>{{ item.renter_name }}</td>
+                <td>{{ item.amount }}</td>
+                {% else %}
+                <td>{{ item.date }}</td>
+                <td>{{ item.title }}</td>
+                <td>{{ item.category }}</td>
+                <td>{{ item.amount }}</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function printReport() {
+        const startDateInput = document.getElementById('start_date');
+        const endDateInput = document.getElementById('end_date');
+        const reportTypeSelect = document.getElementById('report_type');
+
+        const startDate = startDateInput ? startDateInput.value : '';
+        const endDate = endDateInput ? endDateInput.value : '';
+        const reportType = reportTypeSelect ? reportTypeSelect.value : 'rent';
+
+        if (!startDate || !endDate) {
+            alert('Please select both start and end dates for the report.');
+            return;
+        }
+
+        const printUrl = `{{ url_for('print_all_reports') }}?start_date=${startDate}&end_date=${endDate}&report_type=${reportType}`;
+        window.open(printUrl, '_blank');
+    }
+</script>
+
+<nav aria-label="Page navigation">
+    <ul class="pagination">
+        {% if pagination.has_prev %}
+        <li class="page-item"><a class="page-link" href="{{ url_for('reports', page=pagination.prev_num, start_date=start_date, end_date=end_date, report_type=report_type) }}">Previous</a></li>
+        {% endif %}
+        {% for page in pagination.iter_pages() %}
+        {% if page %}
+        <li class="page-item {% if page == pagination.page %}active{% endif %}"><a class="page-link" href="{{ url_for('reports', page=page, start_date=start_date, end_date=end_date, report_type=report_type) }}">{{ page }}</a></li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">...</span></li>
+        {% endif %}
+        {% endfor %}
+        {% if pagination.has_next %}
+        <li class="page-item"><a class="page-link" href="{{ url_for('reports', page=pagination.next_num, start_date=start_date, end_date=end_date, report_type=report_type) }}">Next</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+{% endblock %}

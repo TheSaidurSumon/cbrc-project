@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if user %}Edit User{% else %}New User{% endif %}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h1 class="card-title">{% if user %}Edit User{% else %}New User{% endif %}</h1>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                <label for="username" class="form-label colorful-label"><i class="fas fa-user"></i> Username</label>
+                {{ form.username(class="form-control") }}
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label colorful-label"><i class="fas fa-lock"></i> Password</label>
+                {{ form.password(class="form-control") }}
+            </div>
+            <div class="mb-3">
+                <label for="role" class="form-label colorful-label"><i class="fas fa-user-tag"></i> Role</label>
+                {% if current_user.role == 'admin' %}
+                    {{ form.role(class="form-control") }}
+                {% else %}
+                    {# If not admin, disable admin option and pre-select current role #}
+                    <select class="form-control" id="role" name="role" disabled>
+                        {% for subfield in form.role %}
+                            <option value="{{ subfield.data }}" {% if subfield.data == form.role.data %}selected{% endif %} {% if subfield.data == 'admin' %}disabled{% endif %}>{{ subfield.label }}</option>
+                        {% endfor %}
+                    </select>
+                    {# Hidden input to actually send the value #}
+                    <input type="hidden" name="role" value="{{ form.role.data }}">
+                {% endif %}
+            </div>
+            <div class="d-flex justify-content-end">
+                {{ form.submit(class="btn btn-primary mt-3") }}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

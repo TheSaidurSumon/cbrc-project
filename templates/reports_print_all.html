@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <h1>{{ report_type.capitalize() }} Report</h1>
+    <p class="date-range">From: {{ start_date }} To: {{ end_date }}</p>
+    <hr>
+
+    <table>
+        <thead>
+            {% if report_type == 'rent' %}
+            <tr>
+                <th>Invoice No</th>
+                <th>Date</th>
+                <th>Rent For</th>
+                <th>Renter Name</th>
+                <th>Mobile</th>
+                <th>Rent Start Date</th>
+                <th>Rent End Date</th>
+                <th>Payment Type</th>
+                <th>Amount</th>
+                <th>Discount</th>
+                <th>Total Pay</th>
+                <th>Notes</th>
+            </tr>
+            {% else %}
+            <tr>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Notes</th>
+            </tr>
+            {% endif %}
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                {% if report_type == 'rent' %}
+                <td>{{ item.invoice_no }}</td>
+                <td>{{ item.date }}</td>
+                <td>{{ item.rent_for }}</td>
+                <td>{{ item.renter_name }}</td>
+                <td>{{ item.mobile }}</td>
+                <td>{{ item.rent_start_date }}</td>
+                <td>{{ item.rent_end_date }}</td>
+                <td>{{ item.payment_type }}</td>
+                <td>{{ "%.2f"|format(item.amount) }}</td>
+                <td>{{ "%.2f"|format(item.discount) }}</td>
+                <td>{{ "%.2f"|format(item.total_pay) }}</td>
+                <td>{{ item.notes }}</td>
+                {% else %}
+                <td>{{ item.date }}</td>
+                <td>{{ item.title }}</td>
+                <td>{{ item.category }}</td>
+                <td>{{ "%.2f"|format(item.amount) }}</td>
+                <td>{{ item.notes }}</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+            <tr class="total-row">
+                <td colspan="{% if report_type == 'rent' %}10{% else %}3{% endif %}" class="text-end"><strong>Grand Total:</strong></td>
+                <td><strong>{{ "%.2f"|format(total_amount) }}</strong></td>
+                {% if report_type == 'rent' %}
+                <td></td> {# Empty cell for notes column #}
+                {% endif %}
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        // Automatically trigger print when the page loads
+        window.onload = function() {
+            window.print();
+            // Optional: Close the window after printing, or after a short delay
+            // setTimeout(function(){ window.close(); }, 1000);
+        };
+    </script>
+</body>
+</html>

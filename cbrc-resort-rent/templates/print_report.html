@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Print Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .text-end { text-align: right; }
+        h2, p { text-align: center; }
+        thead { display: table-header-group; }
+        tfoot { display: table-footer-group; }
+        @media print {
+            body { margin: 0; }
+            table { page-break-after: auto; }
+            tr    { page-break-inside: avoid; page-break-after: auto; }
+            td, th {
+                padding: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>{{ report_type.replace('_', ' ')|title }} Report</h2>
+    <p>From: {{ start_date }} To: {{ end_date }}</p>
+    <hr>
+    <table>
+        <thead>
+            {% if report_type == 'rent' %}
+            <tr>
+                <th>Invoice No</th>
+                <th>Date</th>
+                <th>Rent For</th>
+                <th>Renter Name</th>
+                <th>Amount</th>
+            </tr>
+            {% else %}
+            <tr>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Amount</th>
+            </tr>
+            {% endif %}
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                {% if report_type == 'rent' %}
+                <td>{{ item.invoice_no }}</td>
+                <td>{{ item.date }}</td>
+                <td>{{ item.rent_for }}</td>
+                <td>{{ item.renter_name }}</td>
+                <td>{{ item.amount }}</td>
+                {% else %}
+                <td>{{ item.date }}</td>
+                <td>{{ item.title }}</td>
+                <td>{{ item.category }}</td>
+                <td>{{ item.amount }}</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="{% if report_type == 'rent' %}4{% else %}3{% endif %}" class="text-end"><strong>Grand Total:</strong></td>
+                <td><strong>{{ "%.2f"|format(total_amount) }}</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>

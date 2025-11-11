@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if rent %}Edit Rent{% else %}New Rent{% endif %}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h1 class="card-title">{% if rent %}Edit Rent{% else %}New Rent{% endif %}</h1>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date" class="form-label colorful-label"><i class="fas fa-calendar-alt"></i> Date</label>
+                            {{ form.date(class="form-control") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="rent_for" class="form-label colorful-label"><i class="fas fa-building"></i> Rent For</label>
+                            {{ form.rent_for(class="form-control") }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="renter_name" class="form-label colorful-label"><i class="fas fa-user"></i> Renter Name</label>
+                            {{ form.renter_name(class="form-control") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="mobile" class="form-label colorful-label"><i class="fas fa-mobile-alt"></i> Mobile</label>
+                            {{ form.mobile(class="form-control") }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="rent_start_date" class="form-label colorful-label"><i class="fas fa-calendar-plus"></i> Rent Start Date</label>
+                            {{ form.rent_start_date(class="form-control") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="rent_end_date" class="form-label colorful-label"><i class="fas fa-calendar-minus"></i> Rent End Date</label>
+                            {{ form.rent_end_date(class="form-control") }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="payment_type" class="form-label colorful-label"><i class="fas fa-credit-card"></i> Payment Type</label>
+                        {{ form.payment_type(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="notes" class="form-label colorful-label"><i class="fas fa-sticky-note"></i> Notes</label>
+                        {{ form.notes(class="form-control") }}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="amount" class="form-label colorful-label"><i class="fas fa-dollar-sign"></i> Amount</label>
+                                {{ form.amount(class="form-control text-end") }}
+                            </div>
+                            <div class="mb-3">
+                                <label for="discount" class="form-label colorful-label"><i class="fas fa-tag"></i> Discount</label>
+                                {{ form.discount(class="form-control text-end") }}
+                            </div>
+                            <hr>
+                            <div class="mb-3">
+                                <label for="total_pay" class="form-label colorful-label">Total Pay</label>
+                                <input type="text" class="form-control text-end" id="total_pay" name="total_pay" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end">
+                {{ form.submit(class="btn btn-primary mt-3") }}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

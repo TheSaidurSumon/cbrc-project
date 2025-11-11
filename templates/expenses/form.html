@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if expense %}Edit Expense{% else %}New Expense{% endif %}{% endblock %}
+
+{% block page_title %}{% if expense %}Edit Expense{% else %}New Expense{% endif %}{% endblock %}
+
+{% block page_actions %}
+<button type="button" class="btn btn-secondary" onclick="history.back()"><i class="fas fa-arrow-left me-2"></i>Back</button>
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date" class="form-label colorful-label"><i class="fas fa-calendar-alt"></i> Date</label>
+                            {{ form.date(class="form-control") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="title" class="form-label colorful-label"><i class="fas fa-heading"></i> Title</label>
+                            {{ form.title(class="form-control") }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="category" class="form-label colorful-label"><i class="fas fa-tags"></i> Category</label>
+                            {{ form.category(class="form-control") }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="notes" class="form-label colorful-label"><i class="fas fa-sticky-note"></i> Notes</label>
+                        {{ form.notes(class="form-control") }}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="amount" class="form-label colorful-label"><i class="fas fa-dollar-sign"></i> Amount</label>
+                                {{ form.amount(class="form-control text-end") }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end">
+                {{ form.submit(class="btn btn-primary mt-3") }}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

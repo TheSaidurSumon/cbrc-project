@@ -1,0 +1,107 @@
+.colorful-label {
+    background-color: #f0f0f0;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.homepage-background {
+    background: url('../images/cover.jpg') no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+/* Page Title */
+.page-title {
+  color: #ffffff;
+  border-bottom: 2px solid #00c9a7;
+  padding-bottom: 6px;
+  font-weight: 600;
+  font-size: 1.8rem;
+}
+
+/* Back Button */
+.back-btn {
+  border-color: #00c9a7;
+  color: #00c9a7;
+  font-weight: 500;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background-color: #00c9a7;
+  color: #ffffff;
+}
+
+/* Rent Form Card */
+.rent-card {
+  background: #1e1e2f;
+  border: 1px solid #2a2a3b;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  color: #e8e8e8;
+}
+
+/* Labels */
+.colorful-label {
+  color: #cfcfcf;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.colorful-label i {
+  color: #00c9a7;
+}
+
+/* Inputs */
+.form-control {
+  background-color: #2a2a3b;
+  border: 1px solid #3a3a4a;
+  color: #ffffff;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.form-control:focus {
+  border-color: #00c9a7;
+  box-shadow: 0 0 6px rgba(0, 201, 167, 0.5);
+  background-color: #323246;
+}
+
+/* Amount Section Card */
+.amount-card {
+  background: linear-gradient(145deg, #24243e, #302b63);
+  border: 1px solid #3c3c4f;
+  border-radius: 14px;
+  color: #e0e0e0;
+}
+
+hr {
+  border-top: 1px solid #3a3a4a;
+  margin: 1.5rem 0;
+}
+
+/* Button */
+.btn-primary {
+  background-color: #00c9a7;
+  border-color: #00c9a7;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 24px;
+  transition: 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: #00b393;
+  border-color: #00b393;
+  transform: translateY(-1px);
+}

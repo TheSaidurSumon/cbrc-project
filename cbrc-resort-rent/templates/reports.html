@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<style>
+
+</style>
+
+<h1>Reports</h1>
+<form method="GET" action="{{ url_for('reports') }}">
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label for="start_date" class="form-label">Start Date</label>
+            <input type="date" class="form-control" id="start_date" name="start_date" value="{{ start_date if start_date }}" required>
+        </div>
+        <div class="col-md-4">
+            <label for="end_date" class="form-label">End Date</label>
+            <input type="date" class="form-control" id="end_date" name="end_date" value="{{ end_date if end_date }}" required>
+        </div>
+        <div class="col-md-4">
+            <label for="report_type" class="form-label">Report Type</label>
+            <select class="form-select" id="report_type" name="report_type">
+                <option value="rent" {% if report_type == 'rent' %}selected{% endif %}>Rent</option>
+                <option value="expense" {% if report_type == 'expense' %}selected{% endif %}>Expense</option>
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+{% if pagination %}
+<div class="d-flex justify-content-end my-3">
+
+    
+    <form method="POST" action="{{ url_for('export_reports') }}" class="d-inline-block me-2">
+        <input type="hidden" name="start_date" value="{{ start_date }}">
+        <input type="hidden" name="end_date" value="{{ end_date }}">
+        <input type="hidden" name="report_type" value="{{ report_type }}">
+        <input type="hidden" name="export_format" value="csv">
+        <button type="submit" class="btn btn-success">Export to CSV</button>
+        
+    </form>
+    <form method="POST" action="{{ url_for('export_reports') }}" class="d-inline-block me-2">
+        <input type="hidden" name="start_date" value="{{ start_date }}">
+        <input type="hidden" name="end_date" value="{{ end_date }}">
+        <input type="hidden" name="report_type" value="{{ report_type }}">
+        <input type="hidden" name="export_format" value="excel">
+        <button type="submit" class="btn btn-success">Export to Excel</button>
+    </form>
+    <button type="button" class="btn btn-info" onclick="printReport()">Print Report</button>
+</div>
+
+<div id="printableArea">
+    <table class="table">
+        <thead>
+            {% if report_type == 'rent' %}
+            <tr>
+                <th>Invoice No</th>
+                <th>Date</th>
+                <th>Rent For</th>
+                <th>Renter Name</th>
+                <th>Amount</th>
+            </tr>
+            {% else %}
+            <tr>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Amount</th>
+            </tr>
+            {% endif %}
+        </thead>
+        <tbody>
+            {% for item in pagination.items %}
+            <tr>
+                {% if report_type == 'rent' %}
+                <td>{{ item.invoice_no }}</td>
+                <td>{{ item.date }}</td>
+                <td>{{ item.rent_for }}</td>
+                <td>{{ item.renter_name }}</td>
+                <td>{{ item.amount }}</td>
+                {% else %}
+                <td>{{ item.date }}</td>
+                <td>{{ item.title }}</td>
+                <td>{{ item.category }}</td>
+                <td>{{ item.amount }}</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="{% if report_type == 'rent' %}4{% else %}3{% endif %}" class="text-end"><strong>Grand Total:</strong></td>
+                <td><strong>{{ "%.2f"|format(total_amount) }}</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<script>
+    function printReport() {
+        const startDate = document.getElementById('start_date').value;
+        const endDate = document.getElementById('end_date').value;
+        const reportType = document.getElementById('report_type').value;
+
+        if (!startDate || !endDate) {
+            alert('Please select a start and end date.');
+            return;
+        }
+
+        const url = new URL("{{ url_for('print_report', _external=True) }}");
+        url.searchParams.append('start_date', startDate);
+        url.searchParams.append('end_date', endDate);
+        url.searchParams.append('report_type', reportType);
+
+        const printWindow = window.open(url, '_blank', 'height=600,width=800');
+        if (printWindow) {
+            printWindow.onload = function() {
+                setTimeout(() => { // Timeout to ensure content is fully loaded
+                    printWindow.print();
+                    // printWindow.close(); // Optional: close window after printing
+                }, 500);
+            };
+        } else {
+            alert('Pop-up blocker might be preventing the print window from opening. Please allow pop-ups for this site.');
+        }
+    }
+</script>
+
+<nav aria-label="Page navigation">
+    <ul class="pagination">
+        {% if pagination.has_prev %}
+        <li class="page-item"><a class="page-link" href="{{ url_for('reports', page=pagination.prev_num, start_date=start_date, end_date=end_date, report_type=report_type) }}">Previous</a></li>
+        {% endif %}
+        {% for page in pagination.iter_pages() %}
+        {% if page %}
+        <li class="page-item {% if page == pagination.page %}active{% endif %}"><a class="page-link" href="{{ url_for('reports', page=page, start_date=start_date, end_date=end_date, report_type=report_type) }}">{{ page }}</a></li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">...</span></li>
+        {% endif %}
+        {% endfor %}
+        {% if pagination.has_next %}
+        <li class="page-item"><a class="page-link" href="{{ url_for('reports', page=pagination.next_num, start_date=start_date, end_date=end_date, report_type=report_type) }}">Next</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+{% endblock %}
